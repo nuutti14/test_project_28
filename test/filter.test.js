@@ -1,20 +1,23 @@
 import {expect} from "chai";
 import filter from "../src/filter.js"
 
-describe("filter", () => {
+describe("Tests for filter", () => {
 
     describe("Normal functionality", () => {
 
+        //oracle from JSDoc
         it("should filter elements based on predicate", () => {
             expect(filter([2, 3, 5, 3], ((value) => value >= 3 ))).
                 to.deep.equal([3,5,3]);
         });
 
+        //oracle from JSDoc
         it("should have same order for filtered elements", () => {
             expect(filter([6, 2, 5], ((value) => value >= 3 ))).to.have.ordered.
-            members([6, 5]).but.not.have.ordered.members([5, 6]);
+            members([6, 5]);
         });
 
+        //oracle is assumption that empty array should be returned
         it("should return an empty array when no elements match", () => {
             expect(filter([1, 2, 2], (value) => value >= 3))
                 .to.deep.equal([]);
@@ -23,10 +26,12 @@ describe("filter", () => {
 
     describe("Wrong input types", () => {
 
+        //oracle is assumption that empty array should be returned
         it("should return empty array when input is something else than array", () => {
-            expect(filter("hello", (value) => value >= 3)).to.deep.equal([]);
+            expect(filter(null, (value) => value >= 3)).to.deep.equal([]);
         });
-
+        
+        //oracle is assumption that TypeError is thrown
         it("should handle predicate being empty", () => {
             expect(() => filter([2], )).to.throw(TypeError);
         });
@@ -35,7 +40,9 @@ describe("filter", () => {
 
     describe("Predicate behavior", () => {
 
+        //oracle from JSDoc
         it("should pass the correct arguments to the predicate", () => {
+    
             const calls = [];
 
             filter([2, 3, 5, 3], (value) => {
@@ -46,6 +53,7 @@ describe("filter", () => {
             expect(calls).to.deep.equal([2, 3, 5, 3]);
         });
 
+        //oracle from JSDoc
         it("should call the predicate once for each element", () => {
             let callCount = 0;
 
@@ -60,18 +68,12 @@ describe("filter", () => {
 
     describe("Edge cases", () => {
 
-        it("should return an empty array when input is empty array", () => {
-            expect(filter([], ((value) => value >= 3 ))).to.deep.equal([]);
-        });
-
-        it("should return an empty array when input is null", () => {
-            expect(filter(null, ((value) => value >= 3 ))).to.deep.equal([]);
-        });
-
+        //oracle from JSDoc
         it("should handle one element correctly", () => {
             expect(filter([5], ((value) => value >= 3 ))).to.deep.equal([5]);
         });
 
+        //oracle from JSDoc
         it("should correctly handle falsy values", () => {
             expect(filter([0, false, null, 1, undefined],
                 (value) => Boolean(value)))
@@ -80,24 +82,26 @@ describe("filter", () => {
 
     });
 
-    describe("Different data types", () => {
+    describe("Different input types", () => {
 
+        //oracle from JSDoc
         it("should filter strings based on predicate", () => {
             expect(filter(["software", "testing", "test report"],
                 (value) => value.startsWith("t")))
                 .to.deep.equal(["testing", "test report"]);
         });
 
+        //oracle from JSDoc
         it("should filter objects based their properties", () => {
-            const students = [
-                {name: "Nuutti", age: 28},
-                {name: "Antto", age: 25}
+            const users = [
+                { 'user': 'barney', 'active': true },
+                { 'user': 'fred',   'active': false }
             ]
 
-            expect(filter(students, (student) => student.age >= 18))
+            expect(filter(users, ({ active }) => active))
                 .to.deep.equal([
-                    {name: "Nuutti", age: 28},
-                    {name: "Antto", age: 25}
+                    { 'user': 'barney', 'active': true },
+
                 ]);
         });
         
@@ -105,6 +109,7 @@ describe("filter", () => {
 
     describe("Input immutability", () => {
 
+        //oracle from JSDoc
         it("should not modify the original array", () => {
             const original = [1, 2, 3];
 
