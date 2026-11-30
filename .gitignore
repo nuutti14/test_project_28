@@ -1,4 +1,4 @@
-node_modules
-coverage
-mochawesome-report
+node_modules/
+coverage/
+mochawesome-report/
 .DS_store
