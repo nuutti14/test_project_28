@@ -38,5 +38,5 @@ jobs:
             coverage/
             
       - name: Check Test Status
-        if: failure() || steps.run_tests.outcome == 'failure'
+        if: always() && steps.run_tests.outcome == 'failure'
         run: exit 1

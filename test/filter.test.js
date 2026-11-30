@@ -1,4 +1,3 @@
-// import { describe, it } from "mocha";
 import {expect} from "chai";
 import filter from "../src/filter.js"
 
@@ -18,18 +17,18 @@ describe("filter", () => {
 
         it("should return an empty array when no elements match", () => {
             expect(filter([1, 2, 2], (value) => value >= 3))
-                .to.deep.equal([[]]);
+                .to.deep.equal([]);
         });
     }); 
 
     describe("Wrong input types", () => {
 
         it("should return empty array when input is something else than array", () => {
-            expect(filter("hello", (value) => value >= 3)).to.deep.equal([[]]);
+            expect(filter("hello", (value) => value >= 3)).to.deep.equal([]);
         });
 
         it("should handle predicate being empty", () => {
-            expect(filter([2], )).to.deep.equal([[]]);
+            expect(() => filter([2], )).to.throw(TypeError);
         });
     })
 
@@ -62,11 +61,11 @@ describe("filter", () => {
     describe("Edge cases", () => {
 
         it("should return an empty array when input is empty array", () => {
-            expect(filter([], ((value) => value >= 3 ))).to.deep.equal([[]]);
+            expect(filter([], ((value) => value >= 3 ))).to.deep.equal([]);
         });
 
         it("should return an empty array when input is null", () => {
-            expect(filter(null, ((value) => value >= 3 ))).to.deep.equal([[]]);
+            expect(filter(null, ((value) => value >= 3 ))).to.deep.equal([]);
         });
 
         it("should handle one element correctly", () => {
