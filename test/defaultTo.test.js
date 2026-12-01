@@ -1,7 +1,7 @@
 import {expect} from "chai";
 import defaultTo from "../src/defaultTo.js"
 
-describe("defaultTo", () => {
+describe("Tests for defaultTo", () => {
 
     describe("Empty values", () => {
         it("should return the default value on NaN", () => {
