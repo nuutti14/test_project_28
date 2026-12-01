@@ -4,19 +4,18 @@ import { expect, use } from "chai";
 
 use(tdChai(td));
 
-// Tests chunk in isolation: its dependencies toInteger and slice are
-// replaced with test doubles, so only chunk's own logic is exercised.
-describe("chunk (with test doubles for toInteger and slice)", () => {
+
+describe("Tests for chunk with test doubles", () => {
     let toInteger;
     let slice;
     let chunk;
 
     beforeEach(async () => {
-        // Replace the modules chunk.js imports. Paths are relative to this test file.
+        // Replace the modules chunk.js imports.
         toInteger = (await td.replaceEsm("../src/toInteger.js")).default;
         slice = (await td.replaceEsm("../src/slice.js")).default;
 
-        // Import chunk only AFTER the replacements, so it receives the fakes.
+        // Import chunk AFTER the replacements.
         chunk = (await import("../src/chunk.js")).default;
     });
 
@@ -24,7 +23,10 @@ describe("chunk (with test doubles for toInteger and slice)", () => {
         td.reset();
     });
 
-    it("converts size with toInteger and builds chunks with slice", () => {
+    
+
+    it("should convert size with toInteger and use slice to make chunks", () => {
+
         const array = ["a", "b", "c", "d"];
         td.when(toInteger(2)).thenReturn(2);
         td.when(slice(array, 0, 2)).thenReturn(["a", "b"]);
@@ -40,7 +42,7 @@ describe("chunk (with test doubles for toInteger and slice)", () => {
 
     it("uses the value returned by toInteger as the chunk size", () => {
         const array = ["a", "b", "c", "d"];
-        // chunk should trust toInteger: "3.7" -> 3
+        
         td.when(toInteger("3.7")).thenReturn(3);
         td.when(slice(array, 0, 3)).thenReturn(["a", "b", "c"]);
         td.when(slice(array, 3, 6)).thenReturn(["d"]);
@@ -51,7 +53,7 @@ describe("chunk (with test doubles for toInteger and slice)", () => {
         expect(slice).to.have.been.calledWith(array, 3, 6);
     });
 
-    it("passes the default size 1 to toInteger when size is omitted", () => {
+    it("should pass the default size to toInteger when size is not given", () => {
         const array = ["x", "y"];
         td.when(toInteger(1)).thenReturn(1);
         td.when(slice(array, 0, 1)).thenReturn(["x"]);
