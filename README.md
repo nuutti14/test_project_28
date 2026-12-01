@@ -1,6 +1,6 @@
 # Student template
 
-[![Coverage Status](https://coveralls.io/repos/github/nuutti14/test_project_28/badge.svg?branch=main)](https://coveralls.io/github/nuutti14/test_project_28?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/nuutti14/test_project_28/badge.svg)](https://coveralls.io/github/nuutti14/test_project_28)
 
 ## Purpose of this repository
 
