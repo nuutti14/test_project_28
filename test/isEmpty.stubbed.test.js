@@ -157,6 +157,7 @@ describe("Tests for isEmpty with test doubles", () => {
             td.when(isArrayLike(td.matchers.anything())).thenReturn(true);
         });
 
+        // oracle from JSDoc
         it("should return true for empty jQuery-like collections", () => {
             const collection = {
                 length: 0,
@@ -165,6 +166,7 @@ describe("Tests for isEmpty with test doubles", () => {
             expect(isEmpty(collection)).to.be.true;
         });
 
+        // oracle from JSDoc
         it("should return false for non-empty jQuery-like collections", () => {
             const collection = {
                 0: "div",
@@ -174,6 +176,7 @@ describe("Tests for isEmpty with test doubles", () => {
             expect(isEmpty(collection)).to.be.false;
         });
 
+        // oracle from JSDoc
         it("should return true on malformed jQuery-like collections with length set to 0", () => {
             const collection = {
                 0: "div",
@@ -185,11 +188,26 @@ describe("Tests for isEmpty with test doubles", () => {
         });
     });
 
+    describe("Prototypes", () => {
+        // oracle from the assumption that prototypes are handled as arrays
+        it("should return true for empty prototypes", () => {
+            const func = function() {};
+            expect(isEmpty(func.prototype)).to.be.true;
+        });
+
+        // oracle from the assumption that prototypes are handled as arrays
+        it("should return false for non-empty prototypes", () => {
+            const func = function() {};
+            func.prototype.test = "testing";
+            expect(isEmpty(func.prototype)).to.be.false;
+        });
+    });
+
     describe("Maps", () => {
         // oracle from JSDoc
         it("should return true for empty maps", () => {
             const map = new Map();
-            expect(isEmpty(map)).to.equal(true);
+            expect(isEmpty(map)).to.be.true;
         });
 
         // oracle from JSDoc
@@ -197,14 +215,14 @@ describe("Tests for isEmpty with test doubles", () => {
             const map = new Map();
             map.set("a", 1);
             map.set("b", 2);
-            expect(isEmpty(map)).to.equal(false);
+            expect(isEmpty(map)).to.be.false;
         });
 
         // oracle from JSDoc
         it("should return false for maps with nullish keys and nullish values", () => {
             const map = new Map();
             map.set(null, null);
-            expect(isEmpty(map)).to.equal(false);
+            expect(isEmpty(map)).to.be.false;
         });
 
         // oracle from JSDoc
@@ -212,7 +230,7 @@ describe("Tests for isEmpty with test doubles", () => {
             const map = new Map();
             map.set("a", 1);
             Object.defineProperty(map, "size", { value: 0 });
-            expect(isEmpty(map)).to.equal(true);
+            expect(isEmpty(map)).to.be.true;
         });
     });
     
@@ -220,26 +238,26 @@ describe("Tests for isEmpty with test doubles", () => {
         // oracle from JSDoc
         it("should return true for empty sets", () => {
             const set = new Set();
-            expect(isEmpty(set)).to.equal(true);
+            expect(isEmpty(set)).to.be.true;
         });
 
         // oracle from JSDoc
         it("should return false for populated sets", () => {
             const set = new Set([1, 2, 3]);
-            expect(isEmpty(set)).to.equal(false);
+            expect(isEmpty(set)).to.be.false;
         });
 
         // oracle from JSDoc
         it("should return false for populated sets with only nullish values", () => {
             const set = new Set([null, undefined]);
-            expect(isEmpty(set)).to.equal(false);
+            expect(isEmpty(set)).to.be.false;
         });
 
         // oracle from JSDoc
         it("should return true for populated sets with size property overridden to 0", () => {
             const set = new Set([1, 2, 3]);
             Object.defineProperty(set ,"size", { value: 0 });
-            expect(isEmpty(set)).to.equal(true);
+            expect(isEmpty(set)).to.be.true;
         });
     });
 
