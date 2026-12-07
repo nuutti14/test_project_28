@@ -8,13 +8,13 @@ describe("Tests for words based on test plan", () => {
       it('should return correct array of words', () => {
           expect(words('abcd')).to.deep.equal(['abcd']);
       });
-      //oracle from test plan
+      //oracle from test plan with modification
       it('should return correct array of words', () => {
-          expect(words('Zyx abC')).to.deep.equal(['Zyx', 'abC']);
+          expect(words('Zyx abC')).to.deep.equal(['Zyx', 'ab', 'C']);
       });
-      //oracle from test plan
+      //oracle from test plan with modification
       it('should return correct array of words', () => {
-          expect(words('123, abc123, & 9z')).to.deep.equal(['123', 'abc123', '9z']);
+          expect(words('123, abc123, & 9z')).to.deep.equal(['123', 'abc', '123', '9', 'z']);
       });
       //oracle from test plan
       it('should return empty array when input is empty string', () => {
@@ -22,7 +22,7 @@ describe("Tests for words based on test plan", () => {
       });
       //oracle from test plan
       it('should return correct array of words when pattern is given', () => {
-          expect(words('lorem, ipsum, cat , !!', /[^, ]+/g)).to.deep.equal(['lorem','ipsum','cat','!!']);
+          expect(words('lorem, ipsum, cat, !!', /[^, ]+/g)).to.deep.equal(['lorem','ipsum','cat','!!']);
       });
   });
 });

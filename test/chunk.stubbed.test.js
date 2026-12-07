@@ -26,7 +26,6 @@ describe("Tests for chunk with test doubles", () => {
     
 
     it("should convert size with toInteger and use slice to make chunks", () => {
-
         const array = ["a", "b", "c", "d"];
         td.when(toInteger(2)).thenReturn(2);
         td.when(slice(array, 0, 2)).thenReturn(["a", "b"]);
