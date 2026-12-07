@@ -24,7 +24,7 @@ describe("Tests for chunk with test doubles", () => {
     });
 
     
-
+    //oracle from JSDoc
     it("should convert size with toInteger and use slice to make chunks", () => {
         const array = ["a", "b", "c", "d"];
         td.when(toInteger(2)).thenReturn(2);
@@ -39,6 +39,7 @@ describe("Tests for chunk with test doubles", () => {
         expect(slice).to.have.been.calledWith(array, 2, 4);
     });
 
+    //oracle from JSDoc
     it("uses the value returned by toInteger as the chunk size", () => {
         const array = ["a", "b", "c", "d"];
         
@@ -52,6 +53,7 @@ describe("Tests for chunk with test doubles", () => {
         expect(slice).to.have.been.calledWith(array, 3, 6);
     });
 
+    //oracle from JSDoc
     it("should pass the default size to toInteger when size is not given", () => {
         const array = ["x", "y"];
         td.when(toInteger(1)).thenReturn(1);
@@ -62,6 +64,7 @@ describe("Tests for chunk with test doubles", () => {
         expect(toInteger).to.have.been.calledWith(1);
     });
 
+    //oracle from JSDoc
     it("returns [] and never calls slice when toInteger returns 0", () => {
         td.when(toInteger(0)).thenReturn(0);
 
@@ -69,6 +72,7 @@ describe("Tests for chunk with test doubles", () => {
         expect(slice).not.to.have.been.called;
     });
 
+    //oracle from JSDoc
     it("returns [] and never calls slice when toInteger returns a negative number", () => {
         td.when(toInteger(-4)).thenReturn(-4);
 
@@ -76,6 +80,7 @@ describe("Tests for chunk with test doubles", () => {
         expect(slice).not.to.have.been.called;
     });
 
+    //oracle from JSDoc
     it("returns [] and never calls slice for a null array", () => {
         td.when(toInteger(2)).thenReturn(2);
 
