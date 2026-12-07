@@ -1,8 +1,5 @@
 import * as td from "testdouble";
-import tdChai from "testdouble-chai";
-import { expect, use } from "chai";
-
-use(tdChai(td));
+import { expect } from "chai";
 
 describe("Tests for isEmpty with test doubles", () => {
     let isArguments;
