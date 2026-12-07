@@ -38,6 +38,10 @@ describe("Tests for toNumber", () => {
         it("should convert hexadecimal string to number", () => {
             expect(toNumber('0x1f')).to.equal(31);
         });
+        //oracle is assumption that signed hexadecimal strings are not accepted
+        it("should return NaN for signed hexadecimal string", () => {
+            expect(toNumber('-0x1f')).to.be.NaN;
+        });
         //oracle is assumption that text that is not a number cannot be converted
         it("should return NaN for non-numeric string", () => {
             expect(toNumber('abc')).to.be.NaN;
@@ -52,6 +56,16 @@ describe("Tests for toNumber", () => {
         //oracle is assumption that the value returned by valueOf is accepted
         it("should use the valueOf of an object", () => {
             expect(toNumber({ valueOf: () => 42 })).to.equal(42);
+        });
+        //oracle is assumption that the value returned by valueOf is accepted
+        it("should return 0 when valueOf of an object returns 0", () => {
+            expect(toNumber({ valueOf: () => 0 })).to.equal(0);
+        });
+        //oracle is assumption that an object without valueOf that cannot be converted returns NaN
+        it("should return NaN for object without valueOf", () => {
+            const value = Object.create(null);
+            value.toString = () => "abc";
+            expect(toNumber(value)).to.be.NaN;
         });
         //oracle is assumption that symbols cannot be converted to numbers
         it("should return NaN if input is symbol", () => {
