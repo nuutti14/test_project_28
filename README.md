@@ -18,7 +18,20 @@ Individuals who remove or modify the license file will also carry the consequenc
 
 Run these in the project root:
 
+First install dependecies:
 ```
-npm i
-npm test
+npm ci
 ```
+Plain mocha tests:
+```
+npm run test:cli
+```
+Tests with mochawesome report:
+```
+npm run test
+```
+Tests with coverage:
+```
+npm run coverage
+```
+
